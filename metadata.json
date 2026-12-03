@@ -1,0 +1,6 @@
+{
+  "name": "KAI VANCE — Club & Festival DJ · Portfolio & EPK",
+  "description": "Official DJ portfolio, gig history, live sets, press kit, and booking portal for Berlin & London based electronic artist Kai Vance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

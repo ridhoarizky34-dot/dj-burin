@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00E5FF;
+  --color-on-primary: #0B0B0F;
+  --color-primary-container: #00363D;
+  --color-on-primary-container: #9CF0FF;
+  --color-secondary: #98D0DA;
+  --color-on-secondary: #00363D;
+  --color-background: #0B0B0F;
+  --color-on-background: #F4F6F8;
+  --color-surface: #0B0B0F;
+  --color-surface-container-low: #12131A;
+  --color-surface-container: #181A22;
+  --color-surface-container-high: #20232D;
+  --color-surface-container-highest: #2A2E3B;
+  --color-on-surface: #F4F6F8;
+  --color-on-surface-variant: #A5ADAE;
+  --color-outline: #849396;
+  --color-outline-variant: #2A2E3B;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-success: #34D399;
+  --color-on-success: #052E16;
+  --color-scrim: #000000;
+
+  --font-display: "Montserrat", sans-serif;
+  --font-headline: "Montserrat", sans-serif;
+  --font-title: "Montserrat", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+  --font-label: "Montserrat", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --spacing-page-margin: 48px;
+  --spacing-section: 80px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0B0B0F;
+    color: #F4F6F8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
