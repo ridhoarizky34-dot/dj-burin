@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, FileText, Printer, X } from 'lucide-react';
-import { TECHNICAL_RIDER_SPECS } from '../data/epkData';
+import { ARTIST_NAME, BOOKING_CONTACTS, TECHNICAL_RIDER_SPECS } from '../data/epkData';
 
 function triggerTextDownload(filename: string, content: string) {
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -14,36 +14,38 @@ function triggerTextDownload(filename: string, content: string) {
   URL.revokeObjectURL(url);
 }
 
-const PRESS_KIT_MANIFEST = `KAI VANCE — OFFICIAL ELECTRONIC PRESS KIT (2026)
+const ARTIST_FILE_SLUG = ARTIST_NAME.replace(/\s+/g, '_');
+
+const PRESS_KIT_MANIFEST = `${ARTIST_NAME.toUpperCase()} — ELECTRONIC PRESS KIT RESMI (2026)
 ====================================================
-Representation: Apex Talent Agency
-Direct Bookings: bookings@kaivance.audio
-Press & Promos: press@kaivance.audio
-Base: Berlin, DE / London, UK
-Sound: Melodic Techno · Peak-Time · Modular Live
+Representasi: ${BOOKING_CONTACTS.agency}
+Booking Langsung: ${BOOKING_CONTACTS.directEmail}
+Pers & Promo: ${BOOKING_CONTACTS.pressEmail}
+Basis: Berlin, DE / London, UK
+Karakter Suara: Melodic Techno · Peak-Time · Modular Live
 
-SHORT BIO (60 WORDS)
---------------------
-Splitting time between Berlin and London, Kai Vance bridges raw analog percussion with wide-screen melodic tension. Known for extended four-hour club narratives and high-impact 90-minute festival slots, every performance pairs four Pioneer CDJ-3000 decks with live modular synthesis. Releases on Afterlife, Drumcode, and Substrata Audio have earned headlining dates across 22 countries.
+BIOGRAFI SINGKAT (60 KATA)
+--------------------------
+Membagi waktu antara Berlin dan London, ${ARTIST_NAME} memadukan perkusi analog mentah dengan ketegangan melodis berdimensi luas. Dikenal lewat narasi klub berdurasi empat jam dan slot festival 90 menit berenergi tinggi, setiap penampilan menggabungkan empat deck Pioneer CDJ-3000 dengan sintesis modular live. Rilisan di Afterlife, Drumcode, dan Substrata Audio mengantarkannya tampil sebagai headliner di 22 negara.
 
-INCLUDED IN FULL PROMOTER PACKAGE
----------------------------------
-- 6x High-Resolution Press Portraits (300 DPI TIFF & WebP)
-- Substrata Audio & Kai Vance Vector Logos (SVG, EPS, PNG)
-- Full Biography (EN / DE / ES)
-- Pioneer CDJ-3000 + Allen & Heath Xone:96 Stage Plot & Patch List
+ISI PAKET PROMOTOR LENGKAP
+--------------------------
+- 6x Foto Potret Pers Resolusi Tinggi (300 DPI TIFF & WebP)
+- Logo Vektor Substrata Audio & ${ARTIST_NAME} (SVG, EPS, PNG)
+- Biografi Lengkap (EN / DE / ES / ID)
+- Stage Plot & Patch List Pioneer CDJ-3000 + Allen & Heath Xone:96
 `;
 
-const RIDER_TEXT = `KAI VANCE — TECHNICAL RIDER & STAGE PLOT (2026)
+const RIDER_TEXT = `${ARTIST_NAME.toUpperCase()} — TECHNICAL RIDER & STAGE PLOT (2026)
 =================================================
 ${TECHNICAL_RIDER_SPECS.map(
-  (row) => `${row.category.toUpperCase()}: ${row.primary}\n  Notes: ${row.notes}`,
+  (row) => `${row.category.toUpperCase()}: ${row.primary}\n  Catatan: ${row.notes}`,
 ).join('\n\n')}
 
-SOUNDCHECK REQUIREMENT
-----------------------
-Minimum 30-minute line check prior to doors for modular return calibration and monitor phase check.
-Contact Production: bookings@kaivance.audio
+KEBUTUHAN SOUNDCHECK
+-------------------
+Minimal 30 menit line check sebelum pintu dibuka untuk kalibrasi return modular dan pengecekan fase monitor.
+Kontak Produksi: ${BOOKING_CONTACTS.directEmail}
 `;
 
 export function PressKitSection() {
@@ -62,21 +64,23 @@ export function PressKitSection() {
   }, [riderModalOpen]);
 
   const handleDownloadPressKit = () => {
-    setDownloadStatus('Preparing Press Kit (EPK Bio & Asset Manifest)...');
-    triggerTextDownload('Kai_Vance_Press_Kit_2026.txt', PRESS_KIT_MANIFEST);
+    const filename = `${ARTIST_FILE_SLUG}_Press_Kit_2026.txt`;
+    setDownloadStatus('Menyiapkan Press Kit (Bio EPK & Daftar Aset)...');
+    triggerTextDownload(filename, PRESS_KIT_MANIFEST);
     window.setTimeout(() => {
-      setDownloadStatus('Downloaded Kai_Vance_Press_Kit_2026.txt — full 48 MB media archive available via Apex Talent Agency.');
+      setDownloadStatus(`Berhasil mengunduh ${filename} — arsip media lengkap 48 MB tersedia melalui ${BOOKING_CONTACTS.agency}.`);
     }, 250);
   };
 
   const handleOpenRider = () => {
     setRiderModalOpen(true);
-    setDownloadStatus('Technical Rider & Stage Plot opened for review or print.');
+    setDownloadStatus('Technical Rider & Stage Plot dibuka untuk ditinjau atau dicetak.');
   };
 
   const handleDownloadRiderSpec = () => {
-    triggerTextDownload('Kai_Vance_Technical_Rider_2026.txt', RIDER_TEXT);
-    setDownloadStatus('Downloaded Kai_Vance_Technical_Rider_2026.txt.');
+    const filename = `${ARTIST_FILE_SLUG}_Technical_Rider_2026.txt`;
+    triggerTextDownload(filename, RIDER_TEXT);
+    setDownloadStatus(`Berhasil mengunduh ${filename}.`);
   };
 
   return (
@@ -85,14 +89,14 @@ export function PressKitSection() {
         <div className="bg-surface-container border border-outline-variant rounded-[12px] p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex flex-col gap-1.5 max-w-2xl">
             <span className="font-mono text-[11px] leading-4 uppercase text-primary tracking-[0.18em]">
-              Promoter &amp; Production Assets
+              Aset Promotor &amp; Produksi
             </span>
             <h2 className="font-headline text-[24px] leading-[32px] font-bold tracking-[-0.01em] text-on-surface">
               Press Kit &amp; Technical Rider
             </h2>
             <p className="font-body text-[14px] leading-[22px] text-on-surface-variant text-pretty">
-              Includes high-resolution press photos, vector logo pack, short &amp; full bios,
-              Pioneer CDJ-3000 + Xone:96 stage plot, and monitor routing specs.
+              Berisi foto pers resolusi tinggi, paket logo vektor, biografi singkat &amp; lengkap,
+              stage plot Pioneer CDJ-3000 + Xone:96, serta spesifikasi routing monitor.
             </p>
             {downloadStatus && (
               <p
@@ -111,7 +115,7 @@ export function PressKitSection() {
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[6px] bg-primary text-on-primary font-label text-[13px] font-semibold tracking-[0.5px] transition-colors duration-150 hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download Press Kit</span>
+              <span>Unduh Press Kit</span>
             </button>
 
             <button
@@ -143,7 +147,7 @@ export function PressKitSection() {
             <div className="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
               <div>
                 <span className="font-mono text-[11px] uppercase text-primary tracking-[0.18em]">
-                  2026 Touring Specification
+                  Spesifikasi Tur 2026
                 </span>
                 <h3
                   id="rider-modal-title"
@@ -155,7 +159,7 @@ export function PressKitSection() {
               <button
                 type="button"
                 onClick={() => setRiderModalOpen(false)}
-                aria-label="Close technical rider dialog"
+                aria-label="Tutup dialog technical rider"
                 className="inline-flex items-center justify-center w-10 h-10 rounded-[6px] border border-outline-variant bg-surface-container-high text-on-surface hover:border-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
               >
                 <X className="w-4 h-4" />
@@ -188,7 +192,7 @@ export function PressKitSection() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <Printer className="w-4 h-4 text-primary" aria-hidden="true" />
-                <span>Print / Save PDF</span>
+                <span>Cetak / Simpan PDF</span>
               </button>
               <button
                 type="button"
@@ -196,7 +200,7 @@ export function PressKitSection() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-primary text-on-primary hover:bg-on-primary-container font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download Spec Sheet</span>
+                <span>Unduh Lembar Spesifikasi</span>
               </button>
             </div>
           </div>

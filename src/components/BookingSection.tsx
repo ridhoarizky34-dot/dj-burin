@@ -24,7 +24,7 @@ export function BookingSection() {
     message: string;
     status: 'idle' | 'error' | 'success';
   }>({
-    message: 'Response within 24 hours',
+    message: 'Respon dalam 24 jam',
     status: 'idle',
   });
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
@@ -49,7 +49,7 @@ export function BookingSection() {
 
     if (!trimmedName || !trimmedEmail) {
       setFeedback({
-        message: 'Please enter your name and contact email.',
+        message: 'Mohon masukkan nama dan email kontak Anda.',
         status: 'error',
       });
       return;
@@ -57,7 +57,7 @@ export function BookingSection() {
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setFeedback({
-        message: 'Please provide a valid email address.',
+        message: 'Mohon masukkan alamat email yang valid.',
         status: 'error',
       });
       return;
@@ -65,14 +65,14 @@ export function BookingSection() {
 
     if (!trimmedVenue) {
       setFeedback({
-        message: 'Please include the target venue or festival and city.',
+        message: 'Mohon sertakan nama venue atau festival beserta kotanya.',
         status: 'error',
       });
       return;
     }
 
     setFeedback({
-      message: `Inquiry received for ${trimmedVenue} — ${BOOKING_CONTACTS.agency} will respond within 24h.`,
+      message: `Permintaan diterima untuk ${trimmedVenue} — ${BOOKING_CONTACTS.agency} akan merespons dalam 24 jam.`,
       status: 'success',
     });
     setForm(INITIAL_FORM);
@@ -83,20 +83,20 @@ export function BookingSection() {
       <div className="max-w-7xl mx-auto px-5 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-5 flex flex-col gap-4">
           <span className="font-mono text-[11px] leading-4 uppercase text-primary tracking-[0.18em]">
-            Booking Inquiry
+            Permintaan Booking
           </span>
           <h2 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold tracking-[-0.015em] text-on-surface text-balance">
-            Lock in a date for 2026.
+            Amankan tanggal untuk 2026.
           </h2>
           <p className="font-body text-[16px] leading-[26px] text-on-surface-variant text-pretty">
-            For club nights, festival slots, and Substrata Audio label showcases, submit your event
-            details or reach management directly.
+            Untuk acara klub, slot festival, maupun showcase label Substrata Audio, kirimkan detail
+            acara Anda atau hubungi manajemen secara langsung.
           </p>
 
           <div className="bg-surface-container border border-outline-variant rounded-[12px] p-6 flex flex-col gap-4 mt-2">
             <div>
               <p className="font-mono text-[11px] leading-4 uppercase text-on-surface-variant">
-                Worldwide Representation
+                Representasi Global
               </p>
               <p className="font-title text-[18px] leading-[26px] font-semibold text-on-surface mt-1">
                 {BOOKING_CONTACTS.agency}
@@ -105,7 +105,7 @@ export function BookingSection() {
 
             <div>
               <p className="font-mono text-[11px] leading-4 uppercase text-on-surface-variant">
-                Direct Bookings
+                Booking Langsung
               </p>
               <div className="flex items-center justify-between gap-2 mt-1">
                 <a
@@ -117,18 +117,18 @@ export function BookingSection() {
                 <button
                   type="button"
                   onClick={() => handleCopyEmail(BOOKING_CONTACTS.directEmail)}
-                  aria-label="Copy direct bookings email"
+                  aria-label="Salin email booking langsung"
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {copiedEmail === BOOKING_CONTACTS.directEmail ? (
                     <>
                       <Check className="w-3 h-3 text-success" aria-hidden="true" />
-                      <span>Copied</span>
+                      <span>Tersalin</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3 h-3" aria-hidden="true" />
-                      <span>Copy</span>
+                      <span>Salin</span>
                     </>
                   )}
                 </button>
@@ -137,7 +137,7 @@ export function BookingSection() {
 
             <div>
               <p className="font-mono text-[11px] leading-4 uppercase text-on-surface-variant">
-                Press &amp; Promos
+                Pers &amp; Promo
               </p>
               <div className="flex items-center justify-between gap-2 mt-1">
                 <a
@@ -149,18 +149,18 @@ export function BookingSection() {
                 <button
                   type="button"
                   onClick={() => handleCopyEmail(BOOKING_CONTACTS.pressEmail)}
-                  aria-label="Copy press email"
+                  aria-label="Salin email pers"
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {copiedEmail === BOOKING_CONTACTS.pressEmail ? (
                     <>
                       <Check className="w-3 h-3 text-success" aria-hidden="true" />
-                      <span>Copied</span>
+                      <span>Tersalin</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3 h-3" aria-hidden="true" />
-                      <span>Copy</span>
+                      <span>Salin</span>
                     </>
                   )}
                 </button>
@@ -178,7 +178,7 @@ export function BookingSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
-                  Promoter / Agency Name
+                  Nama Promotor / Agensi
                 </span>
                 <input
                   type="text"
@@ -188,14 +188,14 @@ export function BookingSection() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, name: e.target.value }))
                   }
-                  placeholder="Elena Rostova — Prism Events"
+                  placeholder="Raka Pratama — Prism Events"
                   className="w-full px-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-[14px] leading-[22px] transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
-                  Contact Email
+                  Email Kontak
                 </span>
                 <div className="relative flex items-center">
                   <Mail
@@ -221,7 +221,7 @@ export function BookingSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
-                  Venue / Festival &amp; City
+                  Venue / Festival &amp; Kota
                 </span>
                 <input
                   type="text"
@@ -231,14 +231,14 @@ export function BookingSection() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, venue: e.target.value }))
                   }
-                  placeholder="e.g. Tresor · Berlin, DE"
+                  placeholder="cth. Tresor · Berlin, DE"
                   className="w-full px-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-[14px] leading-[22px] transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
-                  Target Event Date
+                  Target Tanggal Acara
                 </span>
                 <div className="relative flex items-center">
                   <Calendar
@@ -260,7 +260,7 @@ export function BookingSection() {
 
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
-                Set Details &amp; Offer
+                Detail Set &amp; Penawaran
               </span>
               <textarea
                 name="details"
@@ -269,7 +269,7 @@ export function BookingSection() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, details: e.target.value }))
                 }
-                placeholder="Share room capacity, lineup context, set duration, and fee structure..."
+                placeholder="Bagikan kapasitas ruangan, susunan lineup, durasi set, dan struktur fee..."
                 className="w-full px-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-[14px] leading-[22px] transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
               />
             </label>
@@ -279,7 +279,7 @@ export function BookingSection() {
                 type="submit"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] bg-primary text-on-primary font-label text-[13px] font-semibold uppercase tracking-wider transition-colors duration-150 hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0"
               >
-                <span>Send Booking Inquiry</span>
+                <span>Kirim Permintaan Booking</span>
                 <Send className="w-4 h-4" aria-hidden="true" />
               </button>
               <span

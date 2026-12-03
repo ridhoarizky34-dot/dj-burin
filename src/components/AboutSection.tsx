@@ -1,4 +1,4 @@
-import { ABOUT_STATS } from '../data/epkData';
+import { ABOUT_STATS, ARTIST_NAME } from '../data/epkData';
 
 export function AboutSection() {
   return (
@@ -6,21 +6,21 @@ export function AboutSection() {
       <div className="max-w-7xl mx-auto px-5 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 flex flex-col gap-4">
           <span className="font-mono text-[11px] leading-4 uppercase text-primary tracking-[0.18em]">
-            About &amp; Experience
+            Tentang &amp; Pengalaman
           </span>
           <h2 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold tracking-[-0.015em] text-on-surface text-balance">
-            Twelve years shaping late-night rooms and mainstage systems.
+            Dua belas tahun membentuk atmosfer ruang larut malam dan tata suara panggung utama.
           </h2>
           <p className="font-body text-[16px] leading-[26px] text-on-surface-variant max-w-prose text-pretty">
-            Splitting time between Berlin and London, Kai Vance bridges raw analog percussion with
-            wide-screen melodic tension. Known for extended four-hour club narratives and
-            high-impact 90-minute festival slots, every performance pairs four CDJ-3000 decks with
-            live modular synthesis.
+            Membagi waktu antara Berlin dan London, {ARTIST_NAME} memadukan perkusi analog mentah
+            dengan ketegangan melodis berdimensi luas. Dikenal lewat narasi klub berdurasi empat jam
+            dan slot festival 90 menit berenergi tinggi, setiap penampilan menggabungkan empat deck
+            CDJ-3000 dengan sintesis modular live.
           </p>
           <p className="font-body text-[14px] leading-[22px] text-on-surface-variant max-w-prose text-pretty">
-            Releases on Afterlife, Drumcode, and his own imprint, Substrata Audio, have earned
-            regular rotation from the scene’s leading selectors and headlining appearances across
-            Europe, North America, and Japan.
+            Rilisan di Afterlife, Drumcode, serta label miliknya sendiri, Substrata Audio, rutin
+            diputar oleh para selektor terkemuka dan membawanya menjadi headliner di Eropa, Amerika
+            Utara, dan Jepang.
           </p>
         </div>
 

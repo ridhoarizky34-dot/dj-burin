@@ -4,9 +4,9 @@ import { GIG_HISTORY, type GigCategory } from '../data/epkData';
 type GigFilter = 'all' | GigCategory;
 
 const FILTER_OPTIONS: { value: GigFilter; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'festival', label: 'Festivals' },
-  { value: 'club', label: 'Clubs' },
+  { value: 'all', label: 'Semua' },
+  { value: 'festival', label: 'Festival' },
+  { value: 'club', label: 'Klub' },
 ];
 
 export function GigHistorySection() {
@@ -23,10 +23,10 @@ export function GigHistorySection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
             <span className="font-mono text-[11px] leading-4 uppercase text-primary tracking-[0.18em]">
-              Gig History / Past Venues
+              Riwayat Panggung / Venue Terdahulu
             </span>
             <h2 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold tracking-[-0.015em] text-on-surface text-balance">
-              Selected Dates &amp; Stages
+              Jadwal &amp; Panggung Pilihan
             </h2>
           </div>
 
@@ -34,7 +34,7 @@ export function GigHistorySection() {
           <div
             className="inline-flex items-center gap-1 p-1 bg-surface-container border border-outline-variant rounded-[8px] self-start md:self-auto"
             role="group"
-            aria-label="Filter gig history by venue type"
+            aria-label="Filter riwayat panggung berdasarkan jenis venue"
           >
             {FILTER_OPTIONS.map((option) => {
               const isActive = filter === option.value;
@@ -94,7 +94,7 @@ export function GigHistorySection() {
                         : 'text-on-surface-variant'
                     }`}
                   >
-                    {gig.type === 'festival' ? 'Festival' : 'Club'}
+                    {gig.type === 'festival' ? 'Festival' : 'Klub'}
                   </span>
                 </div>
               </div>

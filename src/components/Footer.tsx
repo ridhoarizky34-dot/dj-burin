@@ -1,9 +1,11 @@
+import { ARTIST_NAME } from '../data/epkData';
+
 export function Footer() {
   return (
     <footer className="border-t border-outline-variant bg-surface-container-low">
       <div className="max-w-7xl mx-auto px-5 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="font-mono text-[11px] leading-4 text-on-surface-variant uppercase tracking-[0.06em]">
-          © 2026 Kai Vance · Substrata Audio
+          © 2026 {ARTIST_NAME} · Substrata Audio
         </p>
         <div className="flex flex-wrap items-center gap-6">
           <a
@@ -28,7 +30,7 @@ export function Footer() {
             href="#top"
             className="font-mono text-[11px] leading-4 uppercase text-primary hover:text-on-primary-container transition-colors duration-150 whitespace-nowrap shrink-0"
           >
-            Back to Top
+            Kembali ke Atas
           </a>
         </div>
       </div>

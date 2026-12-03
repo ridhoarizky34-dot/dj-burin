@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { ARTIST_NAME } from '../data/epkData';
 
 const NAV_ITEMS = [
-  { href: '#about', label: 'About' },
-  { href: '#gigs', label: 'Gig History' },
-  { href: '#mixes', label: 'Live Sets' },
+  { href: '#about', label: 'Tentang' },
+  { href: '#gigs', label: 'Riwayat Panggung' },
+  { href: '#mixes', label: 'Live Set' },
   { href: '#press-kit', label: 'Press Kit' },
 ];
 
@@ -17,13 +18,13 @@ export function Header() {
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
-          className="font-headline text-[18px] font-semibold tracking-wider text-on-surface hover:text-primary transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          className="font-headline text-[16px] md:text-[18px] font-semibold tracking-wider text-on-surface hover:text-primary transition-colors duration-150 whitespace-nowrap shrink-0 uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
         >
-          KAI VANCE
+          {ARTIST_NAME}
         </a>
 
         {/* Zone 2: 4 Single-line Navigation Links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-8">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -41,14 +42,14 @@ export function Header() {
             href="#booking"
             className="inline-flex items-center justify-center px-4 py-2 rounded-[6px] bg-primary text-on-primary font-label text-[13px] font-semibold uppercase tracking-wider transition-colors duration-150 hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0"
           >
-            Book Now
+            Booking Sekarang
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[6px] border border-outline-variant bg-surface-container text-on-surface hover:border-primary hover:text-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -58,7 +59,7 @@ export function Header() {
 
       {mobileOpen && (
         <nav
-          aria-label="Mobile navigation"
+          aria-label="Navigasi seluler"
           className="md:hidden border-t border-outline-variant bg-surface-container-low px-5 py-3 flex flex-col gap-1"
         >
           {NAV_ITEMS.map((item) => (

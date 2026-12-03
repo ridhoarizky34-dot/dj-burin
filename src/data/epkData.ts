@@ -19,6 +19,7 @@ export interface MixTrackCue {
 
 export interface LiveMix {
   id: string;
+  youtubeVideoId: string;
   title: string;
   locationLabel: string;
   bpm: number;
@@ -44,9 +45,11 @@ export interface RiderSpecRow {
   notes: string;
 }
 
+export const ARTIST_NAME = 'Ridho Gimank DJ Remix';
+
 export const HERO_MEDIA = {
   imageUrl: '/src/assets/images/DSC03038.jpg',
-  alt: 'Kai Vance performing live on a dark festival stage with cyan laser lighting',
+  alt: 'Ridho Gimank DJ Remix tampil live di panggung festival gelap dengan pencahayaan laser cyan',
 };
 
 export const GENRE_FOCUS = ['Melodic Techno', 'Peak-Time', 'Modular Live'];
@@ -54,17 +57,17 @@ export const GENRE_FOCUS = ['Melodic Techno', 'Peak-Time', 'Modular Live'];
 export const ABOUT_STATS: StatCardItem[] = [
   {
     value: '140+',
-    label: 'Club & festival appearances',
-    tag: '22 Countries',
+    label: 'Penampilan klub & festival',
+    tag: '22 Negara',
   },
   {
-    value: '12 YRS',
-    label: 'International touring',
-    tag: 'Since 2014',
+    value: '12 THN',
+    label: 'Tur internasional',
+    tag: 'Sejak 2014',
   },
   {
     value: '4.8M',
-    label: 'Streamed live recordings',
+    label: 'Streaming rekaman live',
     tag: 'SC / YT',
   },
 ];
@@ -72,18 +75,18 @@ export const ABOUT_STATS: StatCardItem[] = [
 export const GIG_HISTORY: GigEntry[] = [
   {
     id: 'time-warp-2025',
-    date: 'Oct 2025',
+    date: 'Okt 2025',
     venue: 'Time Warp',
-    slot: 'Main Floor · 02:00–04:30 Set',
+    slot: 'Main Floor · Set 02:00–04:30',
     city: 'Mannheim, DE',
     type: 'festival',
     highlight: true,
   },
   {
     id: 'hi-ibiza-2025',
-    date: 'Aug 2025',
+    date: 'Agu 2025',
     venue: 'Hï Ibiza',
-    slot: 'Theatre Room · Closing Set',
+    slot: 'Theatre Room · Set Penutup',
     city: 'Ibiza, ES',
     type: 'club',
   },
@@ -99,7 +102,7 @@ export const GIG_HISTORY: GigEntry[] = [
     id: 'berghain-2025',
     date: 'Mar 2025',
     venue: 'Berghain',
-    slot: 'Klubnacht · Peak-Time Slot',
+    slot: 'Klubnacht · Slot Peak-Time',
     city: 'Berlin, DE',
     type: 'club',
   },
@@ -115,7 +118,7 @@ export const GIG_HISTORY: GigEntry[] = [
     id: 'movement-detroit-2024',
     date: 'Sep 2024',
     venue: 'Movement Detroit',
-    slot: 'Underground Stage · Late Night',
+    slot: 'Underground Stage · Larut Malam',
     city: 'Detroit, US',
     type: 'festival',
   },
@@ -124,13 +127,14 @@ export const GIG_HISTORY: GigEntry[] = [
 export const LIVE_MIXES: LiveMix[] = [
   {
     id: 'warehouse-04-berlin',
+    youtubeVideoId: 'SGBmea0F-7M',
     title: 'Warehouse 04 — Kraftwerk Main Floor',
-    locationLabel: 'Live Recording · Berlin',
+    locationLabel: 'Rekaman Live · Berlin',
     bpm: 134,
     description:
-      'Peak-time modular techno and hypnotic percussion captured direct from the Xone:96 master bus.',
+      'Techno modular peak-time dan perkusi hipnotis yang direkam langsung dari master bus Xone:96.',
     artworkUrl: '/src/assets/images/mix_cover_user.jpeg',
-    artworkAlt: 'Portrait photo for the live mix',
+    artworkAlt: 'Foto potret untuk live mix',
     durationSeconds: 4720,
     initialProgressPct: 28,
     synthMode: 'berlin',
@@ -138,19 +142,19 @@ export const LIVE_MIXES: LiveMix[] = [
     cues: [
       {
         time: '00:00',
-        artist: 'Kai Vance',
+        artist: 'Ridho Gimank DJ Remix',
         title: 'Concrete Lattice (Modular Intro)',
         label: 'Substrata Audio',
       },
       {
         time: '00:22',
         artist: 'Rødhåd & JakoJako',
-        title: 'Helios Drive (KV Re-Edit)',
+        title: 'Helios Drive (RG Re-Edit)',
         label: 'WSNWG',
       },
       {
         time: '00:49',
-        artist: 'Kai Vance',
+        artist: 'Ridho Gimank DJ Remix',
         title: 'Phase Lock 09',
         label: 'Drumcode',
       },
@@ -158,13 +162,14 @@ export const LIVE_MIXES: LiveMix[] = [
   },
   {
     id: 'solstice-ibiza',
-    title: 'Solstice — Theatre Closing Session',
-    locationLabel: 'Festival Set · Ibiza',
+    youtubeVideoId: 'UfJ7ptoKdI0',
+    title: 'Solstice — Sesi Penutup Theatre',
+    locationLabel: 'Set Festival · Ibiza',
     bpm: 128,
     description:
-      'Deep melodic arpeggios and driving sub-bass recorded during the August closing residency.',
+      'Arpeggio melodis yang dalam dan sub-bass bertenaga, direkam saat residensi penutupan bulan Agustus.',
     artworkUrl: '/src/assets/images/mix_cover_ibiza_1796314802957.jpg',
-    artworkAlt: 'Cover artwork for Solstice Sunset Closing Set',
+    artworkAlt: 'Sampul karya seni untuk Solstice Sunset Closing Set',
     durationSeconds: 3855,
     initialProgressPct: 12,
     synthMode: 'ibiza',
@@ -172,7 +177,7 @@ export const LIVE_MIXES: LiveMix[] = [
     cues: [
       {
         time: '00:00',
-        artist: 'Kai Vance',
+        artist: 'Ridho Gimank DJ Remix',
         title: 'Tidal Horizon',
         label: 'Afterlife',
       },
@@ -184,7 +189,7 @@ export const LIVE_MIXES: LiveMix[] = [
       },
       {
         time: '00:44',
-        artist: 'Kai Vance',
+        artist: 'Ridho Gimank DJ Remix',
         title: 'Solstice Bell',
         label: 'Substrata Audio',
       },
@@ -194,29 +199,29 @@ export const LIVE_MIXES: LiveMix[] = [
 
 export const TECHNICAL_RIDER_SPECS: RiderSpecRow[] = [
   {
-    category: 'Media Players',
-    primary: '4× Pioneer DJ CDJ-3000 (Linked via Pro DJ Link)',
-    notes: 'Latest firmware verified prior to doors. All four units on Ethernet switch with backup LAN.',
+    category: 'Pemutar Media',
+    primary: '4× Pioneer DJ CDJ-3000 (Terhubung via Pro DJ Link)',
+    notes: 'Firmware terbaru diverifikasi sebelum pintu dibuka. Keempat unit terhubung ke switch Ethernet dengan LAN cadangan.',
   },
   {
-    category: 'Mixer Console',
-    primary: '1× Allen & Heath Xone:96 (Preferred) or Pioneer DJM-V10',
-    notes: 'Channels 1–4 assigned to CDJ-3000s; Return A/B reserved for live Eurorack modular stem inputs.',
+    category: 'Konsol Mixer',
+    primary: '1× Allen & Heath Xone:96 (Diutamakan) atau Pioneer DJM-V10',
+    notes: 'Channel 1–4 untuk CDJ-3000; Return A/B disiapkan untuk input stem modular Eurorack live.',
   },
   {
-    category: 'Booth Monitoring',
-    primary: '2× L-Acoustics X15 HiQ or d&b M4 + 1× Sub',
-    notes: 'True stereo booth feed at ear height, independent Booth Level control from mixer.',
+    category: 'Monitor Booth',
+    primary: '2× L-Acoustics X15 HiQ atau d&b M4 + 1× Sub',
+    notes: 'Feed booth stereo sejati setinggi telinga, dengan kontrol Booth Level independen dari mixer.',
   },
   {
-    category: 'Booth Footprint',
-    primary: 'Minimum 2.6m × 1.1m Heavy-Duty Decoupled Riser',
-    notes: 'Anti-vibration isolation required when modular rig is active. 2× EU/UK/US clean power drops.',
+    category: 'Ukuran Booth',
+    primary: 'Minimum 2.6m × 1.1m Riser Kokoh Anti-Getar',
+    notes: 'Isolasi anti-getaran wajib tersedia saat rig modular aktif. 2× jalur listrik bersih standar EU/UK/US.',
   },
 ];
 
 export const BOOKING_CONTACTS = {
   agency: 'Apex Talent Agency',
-  directEmail: 'bookings@kaivance.audio',
-  pressEmail: 'press@kaivance.audio',
+  directEmail: 'bookings@ridhogimank.audio',
+  pressEmail: 'press@ridhogimank.audio',
 };

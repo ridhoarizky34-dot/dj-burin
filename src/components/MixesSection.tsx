@@ -8,7 +8,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { LIVE_MIXES } from '../data/epkData';
+import { LIVE_MIXES, type LiveMix } from '../data/epkData';
 
 type YouTubePlayerState = -1 | 0 | 1 | 2 | 3 | 5;
 
@@ -67,7 +67,7 @@ function loadYouTubeApi(): Promise<YouTubeApi> {
       if (window.YT) {
         resolve(window.YT);
       } else {
-        reject(new Error('YouTube player API did not initialize.'));
+        reject(new Error('YouTube player API gagal diinisialisasi.'));
       }
     };
 
@@ -80,7 +80,7 @@ function loadYouTubeApi(): Promise<YouTubeApi> {
       script.async = true;
       document.head.appendChild(script);
     }
-    script.onerror = () => reject(new Error('Could not load the YouTube player.'));
+    script.onerror = () => reject(new Error('Gagal memuat pemutar YouTube.'));
   });
 
   return youtubeApiPromise;
@@ -95,20 +95,37 @@ function formatDuration(totalSeconds: number): string {
     .join(':');
 }
 
-const mix = LIVE_MIXES[0];
-const youtubeVideoId = 'SGBmea0F-7M';
+interface MixPlayerCardProps {
+  mix: LiveMix;
+  isActive: boolean;
+  isMuted: boolean;
+  onPlayerReady: (mixId: string) => void;
+  onPlayStart: (mixId: string) => void;
+}
 
-export function MixesSection() {
+function MixPlayerCard({
+  mix,
+  isActive,
+  isMuted,
+  onPlayerReady,
+  onPlayStart,
+}: MixPlayerCardProps) {
   const playerContainerRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
+  const isMutedRef = useRef(isMuted);
+  const onPlayerReadyRef = useRef(onPlayerReady);
+  const onPlayStartRef = useRef(onPlayStart);
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [showCues, setShowCues] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const [playerError, setPlayerError] = useState<string | null>(null);
+
+  isMutedRef.current = isMuted;
+  onPlayerReadyRef.current = onPlayerReady;
+  onPlayStartRef.current = onPlayStart;
 
   useEffect(() => {
     let disposed = false;
@@ -119,7 +136,9 @@ export function MixesSection() {
         if (disposed || !container) return;
 
         playerRef.current = new api.Player(container, {
-          videoId: youtubeVideoId,
+          height: '200',
+          width: '200',
+          videoId: mix.youtubeVideoId,
           playerVars: {
             controls: 0,
             enablejsapi: 1,
@@ -129,19 +148,27 @@ export function MixesSection() {
           events: {
             onReady: ({ target }) => {
               const iframe = target.getIframe();
-              iframe.title = 'YouTube audio player';
-              iframe.style.width = '100%';
-              iframe.style.height = '100%';
-              iframe.style.minHeight = '200px';
-              iframe.style.aspectRatio = '16 / 9';
+              iframe.title = `Pemutar audio YouTube — ${mix.title}`;
+              iframe.tabIndex = -1;
+              iframe.setAttribute('aria-hidden', 'true');
+              if (isMutedRef.current) {
+                target.mute();
+              } else {
+                target.unMute();
+              }
               setIsReady(true);
+              onPlayerReadyRef.current(mix.id);
               const videoDuration = target.getDuration();
               if (Number.isFinite(videoDuration) && videoDuration > 0) {
                 setDuration(videoDuration);
               }
             },
             onStateChange: ({ data, target }) => {
-              setIsPlaying(data === 1);
+              const playing = data === 1;
+              setIsPlaying(playing);
+              if (playing) {
+                onPlayStartRef.current(mix.id);
+              }
               if (data === 0) setCurrentTime(0);
               const videoDuration = target.getDuration();
               if (Number.isFinite(videoDuration) && videoDuration > 0) {
@@ -149,7 +176,7 @@ export function MixesSection() {
               }
             },
             onError: ({ data }) => {
-              setPlayerError(`YouTube gagal memutar video (kode ${data}).`);
+              setPlayerError(`YouTube gagal memutar audio (kode ${data}).`);
             },
           },
         });
@@ -169,7 +196,23 @@ export function MixesSection() {
       playerRef.current?.destroy();
       playerRef.current = null;
     };
-  }, []);
+  }, [mix.id, mix.title, mix.youtubeVideoId]);
+
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!player || !isReady) return;
+    if (isMuted) {
+      player.mute();
+    } else {
+      player.unMute();
+    }
+  }, [isMuted, isReady]);
+
+  useEffect(() => {
+    if (!isActive && isPlaying) {
+      playerRef.current?.pauseVideo();
+    }
+  }, [isActive, isPlaying]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -196,6 +239,7 @@ export function MixesSection() {
     if (isPlaying) {
       player.pauseVideo();
     } else {
+      onPlayStart(mix.id);
       player.playVideo();
     }
   };
@@ -216,48 +260,8 @@ export function MixesSection() {
     player.seekTo(time, true);
   };
 
-  const toggleMute = () => {
-    const player = playerRef.current;
-    if (!player) return;
-    const nextMuted = !player.isMuted();
-    if (nextMuted) {
-      player.mute();
-    } else {
-      player.unMute();
-    }
-    setIsMuted(nextMuted);
-  };
-
   return (
-    <section id="mixes" className="py-16 md:py-20 border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-5 md:px-12 flex flex-col gap-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] leading-4 uppercase text-primary tracking-[0.18em]">
-              Audio Mixes &amp; Live Sets
-            </span>
-            <h2 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold tracking-[-0.015em] text-on-surface text-balance">
-              Recorded Live From the Booth
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-pressed={isMuted}
-            disabled={!isReady}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-mono text-[11px] uppercase tracking-[0.06em] transition-colors duration-150 self-start sm:self-auto whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
-          >
-            {isMuted ? (
-              <VolumeX className="w-4 h-4 text-error" aria-hidden="true" />
-            ) : (
-              <Volume2 className="w-4 h-4 text-primary" aria-hidden="true" />
-            )}
-            <span>{isMuted ? 'Audio Muted' : 'Audio Output On'}</span>
-          </button>
-        </div>
-
-        <article className="bg-surface-container border border-outline-variant rounded-[12px] p-6 flex flex-col gap-6 w-full max-w-3xl mx-auto">
+    <article className="bg-surface-container border border-outline-variant rounded-[12px] p-6 flex flex-col gap-6 w-full">
           <div className="flex flex-col sm:flex-row gap-4 items-start">
             {!imgFailed ? (
               <img
@@ -295,11 +299,12 @@ export function MixesSection() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="overflow-hidden rounded-[6px] border border-outline-variant bg-surface-container-low">
-              <div
-                ref={playerContainerRef}
-                className="w-full aspect-video min-h-[200px]"
-              />
+            {/* Keep the YouTube iframe off-screen at 200x200 so audio playback initializes without showing the video */}
+            <div
+              aria-hidden="true"
+              className="fixed -left-[9999px] top-0 w-[200px] h-[200px] opacity-0 pointer-events-none overflow-hidden"
+            >
+              <div ref={playerContainerRef} className="w-[200px] h-[200px]" />
             </div>
 
             <div className="bg-surface-container-low border border-outline-variant rounded-[6px] p-4 flex flex-col gap-2">
@@ -308,7 +313,7 @@ export function MixesSection() {
                   type="button"
                   onClick={handleTogglePlay}
                   disabled={!isReady}
-                  aria-label={`${isPlaying ? 'Pause' : 'Play'} ${mix.title}`}
+                  aria-label={`${isPlaying ? 'Jeda' : 'Putar'} ${mix.title}`}
                   className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary shrink-0 transition-colors duration-150 hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
                 >
                   {isPlaying ? (
@@ -322,7 +327,7 @@ export function MixesSection() {
                   <div
                     role="slider"
                     tabIndex={isReady ? 0 : -1}
-                    aria-label={`Seek position for ${mix.title}`}
+                    aria-label={`Posisi putar untuk ${mix.title}`}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={Math.round(progressPct)}
@@ -376,7 +381,7 @@ export function MixesSection() {
             >
               <span>{mix.signalChain}</span>
               <span className="inline-flex items-center gap-1 shrink-0 ml-2 text-primary">
-                <span>{showCues ? 'Hide IDs' : 'Track IDs'}</span>
+                <span>{showCues ? 'Sembunyikan ID' : 'Daftar Track'}</span>
                 {showCues ? (
                   <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
                 ) : (
@@ -409,6 +414,55 @@ export function MixesSection() {
             )}
           </div>
         </article>
+  );
+}
+
+export function MixesSection() {
+  const [activeMixId, setActiveMixId] = useState<string | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
+  const [readyCount, setReadyCount] = useState(0);
+
+  return (
+    <section id="mixes" className="py-16 md:py-20 border-b border-outline-variant">
+      <div className="max-w-7xl mx-auto px-5 md:px-12 flex flex-col gap-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[11px] leading-4 uppercase text-primary tracking-[0.18em]">
+              Audio Mix &amp; Live Set
+            </span>
+            <h2 className="font-headline text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] font-bold tracking-[-0.015em] text-on-surface text-balance">
+              Direkam Langsung dari Booth
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsMuted((prev) => !prev)}
+            aria-pressed={isMuted}
+            disabled={readyCount === 0}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary font-mono text-[11px] uppercase tracking-[0.06em] transition-colors duration-150 self-start sm:self-auto whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
+          >
+            {isMuted ? (
+              <VolumeX className="w-4 h-4 text-error" aria-hidden="true" />
+            ) : (
+              <Volume2 className="w-4 h-4 text-primary" aria-hidden="true" />
+            )}
+            <span>{isMuted ? 'Audio Dibisukan' : 'Output Audio Aktif'}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          {LIVE_MIXES.map((mix) => (
+            <MixPlayerCard
+              key={mix.id}
+              mix={mix}
+              isActive={activeMixId === mix.id}
+              isMuted={isMuted}
+              onPlayerReady={() => setReadyCount((count) => count + 1)}
+              onPlayStart={setActiveMixId}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
