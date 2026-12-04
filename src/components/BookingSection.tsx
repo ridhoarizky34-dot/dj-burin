@@ -1,28 +1,36 @@
 import { useState, type FormEvent } from 'react';
-import { Calendar, Check, Copy, Mail, Send } from 'lucide-react';
+import { Calendar, Check, Clock, Copy, Loader2, Mail, Phone, Send } from 'lucide-react';
 import { BOOKING_CONTACTS } from '../data/epkData';
+
+const BOOKING_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwXpLXzviR5554ZmJpTXkFB6ngRD1br5r7MGCUTZXydOEl5hZLrxGR57HHjNih8SaiF/exec';
 
 interface BookingFormState {
   name: string;
   email: string;
-  venue: string;
+  phone: string;
   date: string;
-  details: string;
+  time: string;
+  venue: string;
+  notes: string;
 }
 
 const INITIAL_FORM: BookingFormState = {
   name: '',
   email: '',
-  venue: '',
+  phone: '',
   date: '',
-  details: '',
+  time: '',
+  venue: '',
+  notes: '',
 };
 
 export function BookingSection() {
   const [form, setForm] = useState<BookingFormState>(INITIAL_FORM);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     message: string;
-    status: 'idle' | 'error' | 'success';
+    status: 'idle' | 'loading' | 'error' | 'success';
   }>({
     message: 'Respon dalam 24 jam',
     status: 'idle',
@@ -41,11 +49,15 @@ export function BookingSection() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const trimmedName = form.name.trim();
     const trimmedEmail = form.email.trim();
+    const trimmedPhone = form.phone.trim();
     const trimmedVenue = form.venue.trim();
+    const trimmedNotes = form.notes.trim();
 
     if (!trimmedName || !trimmedEmail) {
       setFeedback({
@@ -63,6 +75,14 @@ export function BookingSection() {
       return;
     }
 
+    if (!trimmedPhone) {
+      setFeedback({
+        message: 'Mohon masukkan nomor WhatsApp / HP Anda.',
+        status: 'error',
+      });
+      return;
+    }
+
     if (!trimmedVenue) {
       setFeedback({
         message: 'Mohon sertakan nama venue atau festival beserta kotanya.',
@@ -71,11 +91,49 @@ export function BookingSection() {
       return;
     }
 
+    if (!form.date) {
+      setFeedback({
+        message: 'Mohon pilih target tanggal acara untuk penjadwalan.',
+        status: 'error',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
     setFeedback({
-      message: `Permintaan diterima untuk ${trimmedVenue} — ${BOOKING_CONTACTS.agency} akan merespons dalam 24 jam.`,
-      status: 'success',
+      message: 'Mengirim permintaan booking...',
+      status: 'loading',
     });
-    setForm(INITIAL_FORM);
+
+    try {
+      await fetch(BOOKING_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          phone: trimmedPhone,
+          date: form.date,
+          time: form.time,
+          venue: trimmedVenue,
+          notes: trimmedNotes,
+        }),
+      });
+
+      setFeedback({
+        message: `Permintaan booking untuk ${trimmedVenue} berhasil dikirim — ${BOOKING_CONTACTS.agency} akan merespons dalam 24 jam.`,
+        status: 'success',
+      });
+      setForm(INITIAL_FORM);
+    } catch {
+      setFeedback({
+        message: 'Gagal mengirim permintaan booking. Silakan periksa koneksi Anda dan coba lagi.',
+        status: 'error',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -221,6 +279,30 @@ export function BookingSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
+                  Nomor WhatsApp / HP
+                </span>
+                <div className="relative flex items-center">
+                  <Phone
+                    aria-hidden="true"
+                    className="w-4 h-4 text-outline absolute left-3.5 pointer-events-none"
+                  />
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    inputMode="tel"
+                    value={form.phone}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, phone: e.target.value }))
+                    }
+                    placeholder="0812-3456-7890"
+                    className="w-full pl-11 pr-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-[14px] leading-[22px] transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                  />
+                </div>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
                   Venue / Festival &amp; Kota
                 </span>
                 <input
@@ -235,7 +317,9 @@ export function BookingSection() {
                   className="w-full px-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-[14px] leading-[22px] transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                 />
               </label>
+            </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
                   Target Tanggal Acara
@@ -248,9 +332,31 @@ export function BookingSection() {
                   <input
                     type="date"
                     name="date"
+                    required
                     value={form.date}
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, date: e.target.value }))
+                    }
+                    className="w-full pl-11 pr-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface font-mono text-[13px] leading-5 transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                  />
+                </div>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
+                  Target Waktu / Jam Set
+                </span>
+                <div className="relative flex items-center">
+                  <Clock
+                    aria-hidden="true"
+                    className="w-4 h-4 text-outline absolute left-3.5 pointer-events-none"
+                  />
+                  <input
+                    type="time"
+                    name="time"
+                    value={form.time}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, time: e.target.value }))
                     }
                     className="w-full pl-11 pr-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface font-mono text-[13px] leading-5 transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                   />
@@ -260,14 +366,14 @@ export function BookingSection() {
 
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-[13px] leading-[18px] font-semibold tracking-[0.5px] text-on-surface">
-                Detail Set &amp; Penawaran
+                Catatan &amp; Detail Set
               </span>
               <textarea
-                name="details"
+                name="notes"
                 rows={4}
-                value={form.details}
+                value={form.notes}
                 onChange={(e) =>
-                  setForm((prev) => ({ ...prev, details: e.target.value }))
+                  setForm((prev) => ({ ...prev, notes: e.target.value }))
                 }
                 placeholder="Bagikan kapasitas ruangan, susunan lineup, durasi set, dan struktur fee..."
                 className="w-full px-4 py-3 rounded-[6px] bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-[14px] leading-[22px] transition-colors duration-150 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -277,19 +383,32 @@ export function BookingSection() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] bg-primary text-on-primary font-label text-[13px] font-semibold uppercase tracking-wider transition-colors duration-150 hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] bg-primary text-on-primary font-label text-[13px] font-semibold uppercase tracking-wider transition-colors duration-150 hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary whitespace-nowrap shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <span>Kirim Permintaan Booking</span>
-                <Send className="w-4 h-4" aria-hidden="true" />
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>Mengirim...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Kirim Permintaan Booking</span>
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                  </>
+                )}
               </button>
               <span
                 role="status"
+                aria-live="polite"
                 className={`font-mono text-[11px] leading-4 ${
                   feedback.status === 'error'
                     ? 'text-error'
                     : feedback.status === 'success'
                       ? 'text-success'
-                      : 'text-on-surface-variant'
+                      : feedback.status === 'loading'
+                        ? 'text-primary'
+                        : 'text-on-surface-variant'
                 }`}
               >
                 {feedback.message}
